@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editor en vivo</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .title {
+      text-align: center;
+      padding: 6px;
+      background: #222;
+    }
+
+    .editor {
+      display: flex;
+      height: 50%;
+    }
+
+    .block {
+      width: 33.3%;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #333;
+    }
+
+    .label {
+      background: #000;
+      padding: 5px;
+      font-size: 14px;
+      text-align: center;
+      color: #00c2ff;
+    }
+
+    textarea {
+      flex: 1;
+      background: #1e1e1e;
+      color: #0f0;
+      border: none;
+      outline: none;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 14px;
+      resize: none;
+    }
+
+    iframe {
+      height: 50%;
+      width: 100%;
+      border: none;
+      background: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="title">HTML + CSS + JS en vivo</div>
+
+  <div class="editor">
+
+    <div class="block">
+      <div class="label">HTML</div>
+      <textarea id="html">
+<h1 id="t">Hola</h1>
+<button onclick="cambiar()">Click</button>
+      </textarea>
+    </div>
+
+    <div class="block">
+      <div class="label">CSS</div>
+      <textarea id="css">
+body {
+  text-align: center;
+  font-family: Arial;
+  margin-top: 40px;
+}
+
+h1 {
+  color: blue;
+}
+      </textarea>
+    </div>
+
+    <div class="block">
+      <div class="label">JavaScript</div>
+      <textarea id="js">
+function cambiar() {
+  document.getElementById("t").innerText = "Cambiado 😎";
+}
+      </textarea>
+    </div>
+
+  </div>
+
+  <iframe id="frame"></iframe>
+
+  <script>
+    const html = document.getElementById("html");
+    const css = document.getElementById("css");
+    const js = document.getElementById("js");
+    const frame = document.getElementById("frame");
+
+    function update() {
+      frame.srcdoc = `
+        <html>
+        <head>
+          <style>${css.value}</style>
+        </head>
+        <body>
+          ${html.value}
+
+          <script>
+            ${js.value}
+          <\/script>
+        </body>
+        </html>
+      `;
+    }
+
+    html.addEventListener("input", update);
+    css.addEventListener("input", update);
+    js.addEventListener("input", update);
+
+    update();
+  </script>
+
+</body>
+</html>
